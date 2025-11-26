@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dynamic Hero Section</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: #0f172a; /* dark navy */
+      color: #e5e7eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .hero {
+      position: relative;
+      max-width: 900px;
+      padding: 3rem 2.5rem;
+      border-radius: 1.5rem;
+      background: radial-gradient(circle at top left, #1d4ed8, #020617 60%);
+      overflow: hidden;
+    }
+
+    .chips {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+
+    .chip {
+      position: absolute;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background: rgba(15,23,42,0.8);
+      font-size: 0.75rem;
+      border: 1px solid rgba(148,163,184,0.5);
+      animation: float 10s ease-in-out infinite;
+      white-space: nowrap;
+    }
+
+    .chip:nth-child(1) { top: 10%; left: 5%; animation-delay: 0s; }
+    .chip:nth-child(2) { top: 25%; right: 8%; animation-delay: 2s; }
+    .chip:nth-child(3) { bottom: 18%; left: 12%; animation-delay: 4s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #bfdbfe;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      margin-bottom: 0.75rem;
+    }
+
+    p {
+      font-size: 0.95rem;
+      max-width: 550px;
+      color: #e5e7eb;
+      opacity: 0.9;
+      margin-bottom: 1.6rem;
+    }
+
+    .actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.7rem 1.4rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      background: #fbbf24;
+      color: #111827;
+      font-weight: 600;
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        background 0.15s ease;
+    }
+
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.35);
+      background: #facc15;
+    }
+
+    .note {
+      font-size: 0.8rem;
+      opacity: 0.75;
+    }
+
+    .extra {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+
+    .extra.open {
+      max-height: 200px;
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <div class="chips">
+      <div class="chip">AI-powered guidance</div>
+      <div class="chip">Christ-centered purpose</div>
+      <div class="chip">Deep work, not busy work</div>
+    </div>
+
+    <div class="content">
+      <div class="eyebrow">The Genesis School</div>
+      <h1>Where faith, wisdom, and AI meet in the classroom.</h1>
+      <p>
+        Students don’t just memorize content. They practice deep work, guided by
+        teachers and supported by AI that adapts to how God uniquely designed them
+        to learn.
+      </p>
+
+      <div class="actions">
+        <button id="learnMoreBtn">How does this actually work?</button>
+        <span class="note">Click to reveal a short explanation.</span>
+      </div>
+
+      <div id="extraText" class="extra">
+        Our system helps students focus on one meaningful task at a time. AI assists
+        with explanations, practice, and feedback—while human teachers mentor hearts,
+        shape character, and connect learning to a bigger calling.
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const btn = document.getElementById("learnMoreBtn");
+    const extra = document.getElementById("extraText");
+
+    btn.addEventListener("click", () => {
+      extra.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>
